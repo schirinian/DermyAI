@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Acne Routine Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero__copy">
+          <p class="eyebrow">Photo Intake + Acne Routine Builder</p>
+          <h1>
+            Take a photo of the acne area, answer the questions that matter, and
+            get a routine built around your skin.
+          </h1>
+          <p class="hero__lede">
+            This app asks about breakout type, region, marks or scarring,
+            climate, sensitivities, allergies, current products, and sunscreen
+            preferences so it can recommend real over-the-counter products with
+            official buy links and plain-English instructions.
+          </p>
+          <div class="hero__badges">
+            <span>Detailed intake</span>
+            <span>Photo preview stays local</span>
+            <span>AM + PM + body routine</span>
+          </div>
+        </div>
+        <aside class="hero__note">
+          <div class="hero-card">
+            <p class="hero-card__label">Important</p>
+            <p class="hero-card__title">This is not a diagnosis.</p>
+            <p class="hero-card__text">
+              If you have painful deep bumps, sudden worsening, drainage,
+              infection, or permanent scarring, a dermatologist should guide the
+              plan. The photo stays in your browser in this demo and is not sent
+              anywhere.
+            </p>
+          </div>
+        </aside>
+      </header>
+
+      <main class="app-layout">
+        <section class="panel intake-panel">
+          <div class="panel__header">
+            <div>
+              <p class="eyebrow">Guided Intake</p>
+              <h2>Build a skin profile first</h2>
+            </div>
+            <p class="panel__hint">
+              Move step by step. The more specific the answers, the better the
+              routine logic can be.
+            </p>
+          </div>
+
+          <div class="progress-trail" aria-label="Form progress">
+            <button class="progress-step is-active" type="button" data-step="0">
+              1. Capture
+            </button>
+            <button class="progress-step" type="button" data-step="1">
+              2. Breakouts
+            </button>
+            <button class="progress-step" type="button" data-step="2">
+              3. Skin Context
+            </button>
+            <button class="progress-step" type="button" data-step="3">
+              4. Current Routine
+            </button>
+          </div>
+
+          <form id="intakeForm" novalidate>
+            <p id="wizardFeedback" class="feedback" aria-live="polite"></p>
+
+            <section class="wizard-step is-active" data-step="0">
+              <div class="step-head">
+                <p class="step-kicker">Step 1</p>
+                <h3>Photo + acne map</h3>
+                <p>
+                  Start with a clear photo in natural light if possible, then
+                  tell the app exactly where the breakouts are showing up.
+                </p>
+              </div>
+
+              <div class="upload-card">
+                <div class="upload-card__copy">
+                  <p class="eyebrow">Photo Capture</p>
+                  <h4>Take a close-up photo of the acne region</h4>
+                  <p>
+                    Use the back camera if you can. Keep the area clean and free
+                    of heavy filters. Uploading a photo is optional, but the app
+                    is designed to encourage it.
+                  </p>
+                </div>
+                <label class="upload-dropzone" for="photoInput">
+                  <input
+                    id="photoInput"
+                    type="file"
+                    accept="image/*"
+                    capture="environment"
+                    multiple
+                  />
+                  <span class="upload-dropzone__title">Choose photo(s)</span>
+                  <span class="upload-dropzone__meta">
+                    Camera or gallery, up to 3 images
+                  </span>
+                </label>
+                <div id="photoGrid" class="photo-grid" aria-live="polite"></div>
+              </div>
+
+              <div class="field-grid">
+                <fieldset class="field-group">
+                  <legend>Where is the acne right now? <span>*</span></legend>
+                  <div class="choice-grid">
+                    <label class="choice-card">
+                      <input type="checkbox" name="acneRegion" value="forehead" />
+                      <span>
+                        <strong>Forehead / T-zone</strong>
+                        <small>Often clogged pores, sweat, hats, hair products.</small>
+                      </span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="checkbox" name="acneRegion" value="cheeks" />
+                      <span>
+                        <strong>Cheeks</strong>
+                        <small>Can flare with friction, makeup, or irritation.</small>
+                      </span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="checkbox" name="acneRegion" value="chin" />
+                      <span>
+                        <strong>Chin</strong>
+                        <small>Common area for hormonal or stress-related flares.</small>
+                      </span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="checkbox" name="acneRegion" value="jawline" />
+                      <span>
+                        <strong>Jawline</strong>
+                        <small>Often persistent, inflamed, or cyclical.</small>
+                      </span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="checkbox" name="acneRegion" value="nose" />
+                      <span>
+                        <strong>Nose</strong>
+                        <small>Usually oilier skin and visible blackheads.</small>
+                      </span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="checkbox" name="acneRegion" value="chest" />
+                      <span>
+                        <strong>Chest</strong>
+                        <small>Body acne can respond better to wash-on actives.</small>
+                      </span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="checkbox" name="acneRegion" value="back" />
+                      <span>
+                        <strong>Back</strong>
+                        <small>Hard-to-reach areas may need spray formats.</small>
+                      </span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="checkbox" name="acneRegion" value="shoulders" />
+                      <span>
+                        <strong>Shoulders</strong>
+                        <small>Often worsened by sweat, straps, and friction.</small>
+                      </span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <fieldset class="field-group">
+                  <legend>How long has this flare been going on?</legend>
+                  <div class="choice-grid choice-grid--compact">
+                    <label class="choice-card">
+                      <input type="radio" name="duration" value="under_1_month" />
+                      <span><strong>Under 1 month</strong></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="radio" name="duration" value="1_to_3_months" />
+                      <span><strong>1 to 3 months</strong></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="radio" name="duration" value="3_plus_months" />
+                      <span><strong>More than 3 months</strong></span>
+                    </label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="step-actions">
+                <button class="button button--primary" type="button" data-next>
+                  Continue
+                </button>
+              </div>
+            </section>
+
+            <section class="wizard-step" data-step="1">
+              <div class="step-head">
+                <p class="step-kicker">Step 2</p>
+                <h3>Breakout pattern + what bothers you most</h3>
+                <p>
+                  Pick the acne pattern and the outcome you care about most so
+                  the routine can focus on the right active ingredients.
+                </p>
+              </div>
+
+              <fieldset class="field-group">
+                <legend>What does the acne look like most of the time? <span>*</span></legend>
+                <div class="choice-grid">
+                  <label class="choice-card">
+                    <input type="checkbox" name="breakoutType" value="blackheads" />
+                    <span>
+                      <strong>Blackheads</strong>
+                      <small>Open clogged pores, rough texture, visible congestion.</small>
+                    </span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="checkbox" name="breakoutType" value="whiteheads" />
+                    <span>
+                      <strong>Whiteheads</strong>
+                      <small>Small closed bumps, easy to feel under the skin.</small>
+                    </span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="checkbox" name="breakoutType" value="inflamed_pimples" />
+                    <span>
+                      <strong>Red pimples</strong>
+                      <small>Angry, inflamed spots with tenderness or swelling.</small>
+                    </span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="checkbox" name="breakoutType" value="painful_deep_bumps" />
+                    <span>
+                      <strong>Deep painful bumps</strong>
+                      <small>Cystic or nodular-feeling acne that sits under the skin.</small>
+                    </span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="checkbox" name="breakoutType" value="post_acne_marks" />
+                    <span>
+                      <strong>Flat leftover marks</strong>
+                      <small>Dark or red marks after pimples heal.</small>
+                    </span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="checkbox" name="breakoutType" value="textural_scars" />
+                    <span>
+                      <strong>Indented or raised scars</strong>
+                      <small>Texture changes that stay even when acne is calm.</small>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="field-group">
+                <legend>What are you trying to improve first? <span>*</span></legend>
+                <div class="choice-grid">
+                  <label class="choice-card">
+                    <input type="checkbox" name="concern" value="active_acne" />
+                    <span>
+                      <strong>Active breakouts</strong>
+                      <small>Fewer new pimples and less congestion.</small>
+                    </span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="checkbox" name="concern" value="oil_control" />
+                    <span>
+                      <strong>Oil and shine</strong>
+                      <small>Less midday grease and clogged pores.</small>
+                    </span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="checkbox" name="concern" value="dark_spots" />
+                    <span>
+                      <strong>Dark or red marks</strong>
+                      <small>Post-acne discoloration that lingers.</small>
+                    </span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="checkbox" name="concern" value="redness" />
+                    <span>
+                      <strong>Redness and irritation</strong>
+                      <small>You want calmer skin while treating acne.</small>
+                    </span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="checkbox" name="concern" value="texture" />
+                    <span>
+                      <strong>Texture and smoothness</strong>
+                      <small>Less bumpiness and more even skin feel.</small>
+                    </span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="checkbox" name="concern" value="prevention" />
+                    <span>
+                      <strong>Preventing future flares</strong>
+                      <small>A sustainable routine that holds results.</small>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="field-grid">
+                <fieldset class="field-group">
+                  <legend>How severe does it feel right now?</legend>
+                  <div class="choice-grid choice-grid--compact">
+                    <label class="choice-card">
+                      <input type="radio" name="severity" value="mild" />
+                      <span><strong>Mild</strong><small>A few spots, not painful.</small></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="radio" name="severity" value="moderate" />
+                      <span><strong>Moderate</strong><small>Regular flares, visible inflammation.</small></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="radio" name="severity" value="severe" />
+                      <span><strong>Severe</strong><small>Deep, painful, or scarring.</small></span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <fieldset class="field-group">
+                  <legend>Do you pick, pop, or squeeze the spots?</legend>
+                  <div class="choice-grid choice-grid--compact">
+                    <label class="choice-card">
+                      <input type="radio" name="picking" value="never" />
+                      <span><strong>Rarely</strong></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="radio" name="picking" value="sometimes" />
+                      <span><strong>Sometimes</strong></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="radio" name="picking" value="often" />
+                      <span><strong>Often</strong></span>
+                    </label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="step-actions">
+                <button class="button button--ghost" type="button" data-back>
+                  Back
+                </button>
+                <button class="button button--primary" type="button" data-next>
+                  Continue
+                </button>
+              </div>
+            </section>
+
+            <section class="wizard-step" data-step="2">
+              <div class="step-head">
+                <p class="step-kicker">Step 3</p>
+                <h3>Skin context, climate, and ingredient limits</h3>
+                <p>
+                  This step helps decide texture, strength, sunscreen style, and
+                  what ingredients should be filtered out.
+                </p>
+              </div>
+
+              <div class="field-grid">
+                <fieldset class="field-group">
+                  <legend>How does your skin usually behave? <span>*</span></legend>
+                  <div class="choice-grid choice-grid--compact">
+                    <label class="choice-card">
+                      <input type="radio" name="skinType" value="oily" />
+                      <span><strong>Oily</strong><small>Shiny fast, clogs easily.</small></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="radio" name="skinType" value="combination" />
+                      <span><strong>Combination</strong><small>Oily zones + dry zones.</small></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="radio" name="skinType" value="dry" />
+                      <span><strong>Dry</strong><small>Tight, flaky, or thirsty.</small></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="radio" name="skinType" value="sensitive" />
+                      <span><strong>Sensitive</strong><small>Reacts easily to products.</small></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="radio" name="skinType" value="not_sure" />
+                      <span><strong>Not sure</strong><small>Use a balanced routine.</small></span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <fieldset class="field-group">
+                  <legend>What climate are you living in lately? <span>*</span></legend>
+                  <div class="choice-grid choice-grid--compact">
+                    <label class="choice-card">
+                      <input type="radio" name="climate" value="hot_humid" />
+                      <span><strong>Hot + humid</strong><small>Sticky, sweaty, muggy air.</small></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="radio" name="climate" value="hot_dry" />
+                      <span><strong>Hot + dry</strong><small>Heat with dryness or desert air.</small></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="radio" name="climate" value="cold_dry" />
+                      <span><strong>Cold + dry</strong><small>Indoor heat or winter tightness.</small></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="radio" name="climate" value="mixed_indoor" />
+                      <span><strong>Mixed / indoors</strong><small>Mostly moderate indoor climate.</small></span>
+                    </label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="field-grid">
+                <fieldset class="field-group">
+                  <legend>How reactive is your skin? <span>*</span></legend>
+                  <div class="choice-grid choice-grid--compact">
+                    <label class="choice-card">
+                      <input type="radio" name="sensitivity" value="low" />
+                      <span><strong>Low</strong><small>Usually tolerates actives well.</small></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="radio" name="sensitivity" value="medium" />
+                      <span><strong>Medium</strong><small>Needs a gradual approach.</small></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="radio" name="sensitivity" value="high" />
+                      <span><strong>High</strong><small>Burns, peels, or stings easily.</small></span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <fieldset class="field-group">
+                  <legend>Sunscreen preference <span>*</span></legend>
+                  <div class="choice-grid choice-grid--compact">
+                    <label class="choice-card">
+                      <input type="radio" name="sunscreenPreference" value="no_preference" />
+                      <span><strong>No preference</strong></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="radio" name="sunscreenPreference" value="lightweight" />
+                      <span><strong>Lightweight / invisible</strong></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="radio" name="sunscreenPreference" value="tinted" />
+                      <span><strong>Tinted</strong></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="radio" name="sunscreenPreference" value="mineral" />
+                      <span><strong>Mineral only</strong></span>
+                    </label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="field-grid">
+                <fieldset class="field-group">
+                  <legend>Budget comfort <span>*</span></legend>
+                  <div class="choice-grid choice-grid--compact">
+                    <label class="choice-card">
+                      <input type="radio" name="budget" value="budget" />
+                      <span><strong>Budget</strong><small>Keep it drugstore-friendly.</small></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="radio" name="budget" value="mid" />
+                      <span><strong>Mid</strong><small>Mix value and feel.</small></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="radio" name="budget" value="premium" />
+                      <span><strong>Premium</strong><small>Performance over price.</small></span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <fieldset class="field-group">
+                  <legend>Anything you want the routine to avoid?</legend>
+                  <div class="choice-grid">
+                    <label class="choice-card">
+                      <input type="checkbox" name="avoidIngredients" value="fragrance" />
+                      <span><strong>Fragrance</strong><small>Prefer fragrance-free only.</small></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="checkbox" name="avoidIngredients" value="benzoyl_peroxide" />
+                      <span><strong>Benzoyl peroxide</strong><small>Allergy or irritation issue.</small></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="checkbox" name="avoidIngredients" value="salicylic_acid" />
+                      <span><strong>Salicylic acid</strong><small>Skip BHA-type acne products.</small></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="checkbox" name="avoidIngredients" value="retinoids" />
+                      <span><strong>Retinoids</strong><small>Avoid adapalene/retinoid products.</small></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="checkbox" name="avoidIngredients" value="niacinamide" />
+                      <span><strong>Niacinamide</strong><small>You react badly to it.</small></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="checkbox" name="avoidIngredients" value="silicones" />
+                      <span><strong>Silicones</strong><small>You prefer silicone-free formulas.</small></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="checkbox" name="avoidIngredients" value="chemical_filters" />
+                      <span><strong>Chemical UV filters</strong><small>Prefer mineral sunscreen only.</small></span>
+                    </label>
+                    <label class="choice-card">
+                      <input
+                        type="checkbox"
+                        name="avoidIngredients"
+                        value="none"
+                        data-exclusive="true"
+                      />
+                      <span><strong>No special avoids</strong></span>
+                    </label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="step-actions">
+                <button class="button button--ghost" type="button" data-back>
+                  Back
+                </button>
+                <button class="button button--primary" type="button" data-next>
+                  Continue
+                </button>
+              </div>
+            </section>
+
+            <section class="wizard-step" data-step="3">
+              <div class="step-head">
+                <p class="step-kicker">Step 4</p>
+                <h3>What you already use + safety filters</h3>
+                <p>
+                  This last step helps prevent over-layering, duplicate actives,
+                  and riskier recommendations.
+                </p>
+              </div>
+
+              <div class="field-grid">
+                <fieldset class="field-group">
+                  <legend>What are you already using?</legend>
+                  <div class="choice-grid">
+                    <label class="choice-card">
+                      <input
+                        type="checkbox"
+                        name="currentActives"
+                        value="none"
+                        data-exclusive="true"
+                      />
+                      <span><strong>Nothing active right now</strong></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="checkbox" name="currentActives" value="benzoyl_peroxide" />
+                      <span><strong>Benzoyl peroxide</strong><small>Wash, gel, or spot treatment.</small></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="checkbox" name="currentActives" value="salicylic_acid" />
+                      <span><strong>Salicylic acid</strong><small>Cleanser, toner, or exfoliant.</small></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="checkbox" name="currentActives" value="retinoid" />
+                      <span><strong>Retinoid / adapalene</strong><small>Over-the-counter or Rx.</small></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="checkbox" name="currentActives" value="vitamin_c" />
+                      <span><strong>Vitamin C</strong><small>Usually a morning brightening step.</small></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="checkbox" name="currentActives" value="prescription" />
+                      <span><strong>Prescription acne medicine</strong><small>Tretinoin, clindamycin, etc.</small></span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <fieldset class="field-group">
+                  <legend>Any reactions happening lately?</legend>
+                  <div class="choice-grid">
+                    <label class="choice-card">
+                      <input
+                        type="checkbox"
+                        name="reactions"
+                        value="none"
+                        data-exclusive="true"
+                      />
+                      <span><strong>No major reactions</strong></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="checkbox" name="reactions" value="dryness" />
+                      <span><strong>Dryness / flaking</strong></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="checkbox" name="reactions" value="burning" />
+                      <span><strong>Burning / stinging</strong></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="checkbox" name="reactions" value="tightness" />
+                      <span><strong>Tight stripped feeling</strong></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="checkbox" name="reactions" value="breakouts_from_products" />
+                      <span><strong>Products seem to trigger breakouts</strong></span>
+                    </label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="field-grid">
+                <fieldset class="field-group">
+                  <legend>Pregnant, breastfeeding, or trying to conceive? <span>*</span></legend>
+                  <div class="choice-grid choice-grid--compact">
+                    <label class="choice-card">
+                      <input type="radio" name="pregnancyStatus" value="no" />
+                      <span><strong>No</strong></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="radio" name="pregnancyStatus" value="yes" />
+                      <span><strong>Yes</strong></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="radio" name="pregnancyStatus" value="prefer_not_to_say" />
+                      <span><strong>Prefer not to say</strong></span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <fieldset class="field-group">
+                  <legend>How much routine can you realistically stick to?</legend>
+                  <div class="choice-grid choice-grid--compact">
+                    <label class="choice-card">
+                      <input type="radio" name="routineStyle" value="minimal" />
+                      <span><strong>Minimal</strong><small>3 steps max.</small></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="radio" name="routineStyle" value="balanced" />
+                      <span><strong>Balanced</strong><small>4 to 5 steps is fine.</small></span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="radio" name="routineStyle" value="full" />
+                      <span><strong>Detailed</strong><small>I can handle a full routine.</small></span>
+                    </label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="field-grid field-grid--stacked">
+                <label class="text-field">
+                  <span>What products are you using now?</span>
+                  <textarea
+                    name="currentProducts"
+                    rows="4"
+                    placeholder="Example: CeraVe Foaming Cleanser, Paula's Choice BHA 2x/week, tretinoin 0.025%, moisturizer only when dry..."
+                  ></textarea>
+                </label>
+
+                <label class="text-field">
+                  <span>Anything else that would help personalize the routine?</span>
+                  <textarea
+                    name="notes"
+                    rows="4"
+                    placeholder="Example: workout 5x/week, helmet strap rubs jawline, I want something easy under makeup, I live somewhere very dry, I need body acne help..."
+                  ></textarea>
+                </label>
+              </div>
+
+              <div class="step-actions">
+                <button class="button button--ghost" type="button" data-back>
+                  Back
+                </button>
+                <button class="button button--primary" type="submit">
+                  Build My Routine
+                </button>
+              </div>
+            </section>
+          </form>
+        </section>
+
+        <aside class="panel summary-panel">
+          <div class="panel__header panel__header--stacked">
+            <div>
+              <p class="eyebrow">Live Snapshot</p>
+              <h2>Your profile as you answer</h2>
+            </div>
+            <div id="progressMeter" class="progress-meter">
+              <span id="progressMeterFill"></span>
+            </div>
+          </div>
+
+          <div id="summarySnapshot" class="snapshot-list"></div>
+
+          <div class="summary-note">
+            <p class="summary-note__title">How the builder thinks</p>
+            <p>
+              It weighs breakout type, acne location, irritation level, climate,
+              ingredient avoids, and current routine to keep the routine useful
+              without stacking too many actives at once.
+            </p>
+          </div>
+        </aside>
+      </main>
+
+      <section id="resultsPanel" class="panel results-panel is-hidden">
+        <div class="results-head">
+          <div>
+            <p class="eyebrow">Results</p>
+            <h2>Your personalized acne routine</h2>
+          </div>
+          <div class="results-head__actions">
+            <button id="copyRoutineButton" class="button button--ghost" type="button">
+              Copy Routine
+            </button>
+            <span id="copyStatus" class="copy-status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div id="resultSummary" class="result-summary"></div>
+
+        <div id="warningGrid" class="warning-grid"></div>
+
+        <div class="routine-layout">
+          <section>
+            <div class="routine-section-head">
+              <p class="eyebrow">Morning</p>
+              <h3>AM routine</h3>
+            </div>
+            <div id="amRoutine" class="routine-stack"></div>
+          </section>
+
+          <section>
+            <div class="routine-section-head">
+              <p class="eyebrow">Night</p>
+              <h3>PM routine</h3>
+            </div>
+            <div id="pmRoutine" class="routine-stack"></div>
+          </section>
+        </div>
+
+        <div id="bodyRoutineSection" class="body-section is-hidden">
+          <div class="routine-section-head">
+            <p class="eyebrow">Body Acne</p>
+            <h3>Body routine</h3>
+          </div>
+          <div id="bodyRoutine" class="routine-stack"></div>
+        </div>
+
+        <div class="extras-layout">
+          <section>
+            <div class="routine-section-head">
+              <p class="eyebrow">Extras</p>
+              <h3>Optional targeted add-ons</h3>
+            </div>
+            <div id="extrasRoutine" class="routine-stack"></div>
+          </section>
+          <section>
+            <div class="routine-section-head">
+              <p class="eyebrow">Coaching</p>
+              <h3>How to make the routine work</h3>
+            </div>
+            <div id="coachingList" class="note-stack"></div>
+          </section>
+        </div>
+
+        <div class="source-box">
+          <p class="source-box__title">Sources behind the builder</p>
+          <p class="source-box__text">
+            Recommendation logic is informed by American Academy of Dermatology
+            acne-care guidance and current official product pages checked on
+            April 9, 2026. Product availability and formulas can change.
+          </p>
+          <div id="sourceLinks" class="source-links"></div>
+        </div>
+      </section>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
